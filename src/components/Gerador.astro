@@ -111,7 +111,7 @@ const EXEMPLOS = [
 
   <div
     id="result-area"
-    class="mt-8 hidden rounded-lg border border-green-200 bg-green-50 p-6"
+    class="mt-8 hidden scroll-mt-6 scroll-mb-6 rounded-lg border border-green-200 bg-green-50 p-6"
     aria-live="polite"
   >
     <p class="mb-2 text-sm font-bold tracking-wide text-wpgreen-dark uppercase">
@@ -283,6 +283,10 @@ const EXEMPLOS = [
     resultArea.classList.remove('hidden');
     qrArea.classList.add('hidden');
     qrArea.classList.remove('flex');
+    // Leva o resultado para a tela em monitores/celulares menores. Com block 'nearest',
+    // só rola se o bloco não estiver totalmente visível (em telas grandes, nada se mexe).
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    resultArea.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
     showToast('Link gerado com sucesso!', 'success');
     track('generate_link', { has_message: Boolean(text) });
   });
