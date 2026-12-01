@@ -1,0 +1,70 @@
+---
+/**
+ * Banner de publicidade próprio (venda direta). Configuração em PROMO_BANNERS (src/config/site.ts).
+ * - rel="sponsored": link pago, conforme as diretrizes do Google (não repassa autoridade de SEO).
+ * - Mede impressão (view_promotion) e clique (select_promotion) no GA4.
+ * - Carregamento: `loading="lazy"` (no celular o banner fica abaixo da dobra e não deve disputar
+ *   banda com o conteúdo principal). No desktop, onde ele fica no topo e costuma ser o maior
+ *   elemento (LCP), a página faz `preload` da imagem só para telas >= 768px, no <head>
+ *   (veja src/pages/index.astro). Medido em 01/12/2026: melhor resultado nos dois casos.
+ */
+import { PROMO_BANNERS, type PromoSlot } from '../config/site';
+
+interface Props {
+  slot: PromoSlot;
+  class?: string;
+}
+
+const { slot, class: className = '' } = Astro.props;
+const banner = PROMO_BANNERS[slot];
+---
+
+<aside class={`promo-banner ${className}`} aria-label={`Publicidade: ${banner.advertiser}`}>
+  <p class="mb-1 text-right text-[0.65rem] tracking-widest text-gray-400 uppercase">Publicidade</p>
+  <a
+    href={banner.href}
+    target="_blank"
+    rel="sponsored noopener"
+    data-promo-id={banner.id}
+    data-promo-name={banner.advertiser}
+    data-promo-slot={slot}
+    class="block overflow-hidden rounded-2xl shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-wpgreen focus-visible:ring-offset-2 focus-visible:outline-none"
+  >
+    <img
+      src={banner.image}
+      width={banner.width}
+      height={banner.height}
+      alt={banner.alt}
+      loading="lazy"
+      decoding="async"
+      class="h-auto w-full"
+    />
+  </a>
+</aside>
+
+<script>
+  type Gtag = (...args: unknown[]) => void;
+  const gtag = () => (window as unknown as { gtag?: Gtag }).gtag;
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-promo-id]').forEach((link) => {
+    const params = {
+      promotion_id: link.dataset.promoId,
+      promotion_name: link.dataset.promoName,
+      creative_slot: link.dataset.promoSlot,
+    };
+
+    // Impressão: conta uma vez quando pelo menos metade do banner aparece na tela.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          gtag()?.('event', 'view_promotion', params);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(link);
+
+    link.addEventListener('click', () => gtag()?.('event', 'select_promotion', params));
+  });
+</script>

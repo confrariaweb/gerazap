@@ -7,7 +7,7 @@
  */
 import sharp from 'sharp';
 import { writeFile } from 'node:fs/promises';
-import { faComment, faLink, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faComment, faLink, faArrowRight, faRobot, faUsers, faClock, faHeadset, faCheck } from '@fortawesome/free-solid-svg-icons';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import qrcode from 'qrcode-generator';
 import { mkdir } from 'node:fs/promises';
@@ -180,6 +180,75 @@ await mkdir(new URL('img/', OUT), { recursive: true });
 await writeFile(
   new URL('img/gerador-link-whatsapp.webp', OUT),
   await sharp(Buffer.from(heroSvg())).webp({ quality: 86 }).toBuffer(),
+);
+
+/**
+ * Banner vertical (anúncio da casa) da Atendus para a lateral da home: 760x950 (exibido em ~380x475).
+ * Textos baseados no que o site da Atendus afirma em 01/12/2026 (automação com IA 24h,
+ * multi-atendentes, transferência humana). Não citar API oficial (está "em breve") nem
+ * "grátis" (a Atendus não tem plano gratuito, confirmado pelo dono em 01/12/2026).
+ */
+function bannerAtendusSvg() {
+  const font = `font-family="Inter, 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif"`;
+  const icon = (def, x, y, size, fill) => {
+    const [w, h, , , d] = def.icon;
+    const k = size / Math.max(w, h);
+    return `<path transform="translate(${x} ${y}) scale(${k})" d="${d}" fill="${fill}"/>`;
+  };
+  const item = (def, y, title, text) => `
+    <g transform="translate(56 ${y})">
+      <rect width="64" height="64" rx="18" fill="#ffffff" opacity="0.12"/>
+      ${icon(def, 16, 16, 32, '#a5f3fc')}
+      <text x="88" y="27" ${font} font-size="27" font-weight="700" fill="#ffffff">${title}</text>
+      <text x="88" y="58" ${font} font-size="22" fill="#c7d2fe">${text}</text>
+    </g>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="950" viewBox="0 0 760 950">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="1" stop-color="#3730a3"/>
+    </linearGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="950" fill="url(#bg)"/>  <!-- cantos arredondados via CSS -->
+  <circle cx="700" cy="70" r="190" fill="#6366f1" opacity="0.35"/>
+  <circle cx="40" cy="900" r="170" fill="#22d3ee" opacity="0.12"/>
+
+  <!-- Marca -->
+  <g transform="translate(56 56)">
+    <rect width="60" height="60" rx="14" fill="#ffffff"/>
+    <text x="30" y="43" ${font} font-size="38" font-weight="800" fill="#3730a3" text-anchor="middle">A</text>
+    <text x="78" y="42" ${font} font-size="34" font-weight="800" fill="#ffffff">Atendus</text>
+  </g>
+
+  <!-- Chamada -->
+  <text ${font} font-weight="800" fill="#ffffff" font-size="60">
+    <tspan x="56" y="215">Automatize</tspan>
+    <tspan x="56" y="285">seu WhatsApp</tspan>
+    <tspan x="56" y="355" fill="#67e8f9">com IA</tspan>
+  </text>
+  <text ${font} font-size="25" fill="#e0e7ff">
+    <tspan x="56" y="415">Um agente de IA responde seus</tspan>
+    <tspan x="56" y="449">clientes 24 horas por dia.</tspan>
+  </text>
+
+  ${item(faClock, 492, 'Atendimento 24/7', 'Respostas automáticas na hora')}
+  ${item(faUsers, 584, 'Multi-atendentes', 'Sua equipe no mesmo inbox')}
+  ${item(faHeadset, 676, 'Transferência humana', 'IA e equipe juntas, sem atrito')}
+
+  <!-- Botão -->
+  <rect x="56" y="796" width="648" height="92" rx="46" fill="url(#btn)"/>
+  <text x="360" y="855" ${font} font-size="34" font-weight="800" fill="#0f172a" text-anchor="middle">Automatize agora →</text>
+</svg>`;
+}
+
+await writeFile(
+  new URL('img/banner-atendus-automatizar-whatsapp.webp', OUT),
+  await sharp(Buffer.from(bannerAtendusSvg())).webp({ quality: 88 }).toBuffer(),
 );
 
 console.log('Imagens geradas em public/');

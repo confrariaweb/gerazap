@@ -97,6 +97,27 @@ export const FEATURED_POSTS = [
   'como-vender-pelo-whatsapp',
 ] as const;
 
+/**
+ * Banners de publicidade próprios (venda direta, fora do AdSense).
+ * - `href` já leva UTMs para o anunciante medir no Google Analytics dele.
+ * - No nosso GA4, as impressões e os cliques são medidos com os eventos
+ *   `view_promotion` e `select_promotion` (promotion_id = `id`, creative_slot = chave do banner).
+ * - Para trocar o anunciante, gere a nova imagem (scripts/gerar-imagens.mjs) e altere aqui.
+ */
+export const PROMO_BANNERS = {
+  homeLateral: {
+    id: 'atendus-automatizar-whatsapp',
+    advertiser: 'Atendus',
+    href: 'https://atendus.com.br/?utm_source=geralinkzap&utm_medium=banner&utm_campaign=automatizar-whatsapp&utm_content=home-lateral-v1',
+    image: '/img/banner-atendus-automatizar-whatsapp.webp',
+    width: 760,
+    height: 950,
+    alt: 'Atendus: automatize seu WhatsApp com IA. Atendimento 24/7, multi-atendentes e transferência humana.',
+  },
+} as const;
+
+export type PromoSlot = keyof typeof PROMO_BANNERS;
+
 /** Guias principais linkados no rodapé de todas as páginas. */
 export const FOOTER_GUIDES = [
   { href: '/blog/como-criar-link-do-whatsapp/', label: 'Como criar link do WhatsApp' },

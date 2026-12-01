@@ -4,9 +4,10 @@ import Gerador from '../components/Gerador.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
 import PostCard from '../components/PostCard.astro';
 import AdSlot from '../components/AdSlot.astro';
+import PromoBanner from '../components/PromoBanner.astro';
 import { faqSchema, webApplicationSchema, type FaqItem } from '../lib/seo';
 import { getPublishedPosts } from '../lib/blog';
-import { FEATURED_POSTS } from '../config/site';
+import { FEATURED_POSTS, PROMO_BANNERS } from '../config/site';
 
 /** Ilustração da home (gerada por scripts/gerar-imagens.mjs); também vai no JSON-LD. */
 const HERO_IMAGE = '/img/gerador-link-whatsapp.webp';
@@ -130,12 +131,25 @@ const featured = FEATURED_POSTS.map((id) => posts.find((p) => p.id === id)).filt
 ---
 
 <BaseLayout schemas={[webApplicationSchema(HERO_IMAGE), faqSchema(faq)]}>
+  <Fragment slot="head">
+    {/* Banner lateral: no desktop fica no topo (LCP), então pré-carrega só em telas >= 768px. */}
+    <link
+      rel="preload"
+      as="image"
+      href={PROMO_BANNERS.homeLateral.image}
+      type="image/webp"
+      media="(min-width: 768px)"
+    />
+  </Fragment>
+
   <div class="mb-12 grid grid-cols-1 gap-8 md:grid-cols-5">
     <div class="md:col-span-3">
       <Gerador headingLevel="h1" />
     </div>
 
     <aside class="space-y-6 md:col-span-2">
+      <PromoBanner slot="homeLateral" />
+
       <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-xs">
         <h2 class="mb-3 flex items-center text-lg font-bold text-gray-800">
           <Icon name="list-ol" class="mr-2 text-wpgreen" />Como criar link do WhatsApp em 4 passos
