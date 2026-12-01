@@ -1,0 +1,70 @@
+---
+/**
+ * Metatags de SEO e redes sociais de cada página.
+ * Usado pelo BaseLayout; as páginas passam as props pelo layout.
+ */
+import { SITE } from '../config/site';
+import { absoluteUrl, buildTitle } from '../lib/seo';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  /** Caminho da imagem de compartilhamento (1200x630) em /public. */
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  /** true = não indexar (ex.: página 404). */
+  noindex?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: readonly string[];
+}
+
+const {
+  title,
+  description = SITE.defaultDescription,
+  image = SITE.defaultOgImage,
+  imageAlt = SITE.defaultOgImageAlt,
+  type = 'website',
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  tags = [],
+} = Astro.props;
+
+const fullTitle = buildTitle(title);
+const canonical = absoluteUrl(Astro.url.pathname);
+const imageUrl = absoluteUrl(image);
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta
+  name="robots"
+  content={noindex
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+/>
+
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn...) -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.ogLocale} />
+<meta property="og:title" content={title ?? SITE.defaultTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+{type === 'article' && tags.map((tag) => <meta property="article:tag" content={tag} />)}
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title ?? SITE.defaultTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />

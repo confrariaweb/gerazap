@@ -1,0 +1,45 @@
+---
+/**
+ * Bloco de anúncio manual do AdSense (display responsivo).
+ * O ID de cada posição fica em SITE.adSlots (src/config/site.ts).
+ * Sem ID configurado: em produção não renderiza nada; em `npm run dev` mostra um
+ * retângulo tracejado para visualizar onde o anúncio vai aparecer.
+ * Os anúncios são ativados por um único script no fim do BaseLayout.
+ */
+import { SITE, type AdPosition } from '../config/site';
+
+interface Props {
+  position: AdPosition;
+  class?: string;
+  id?: string;
+}
+
+const { position, class: className = '', id } = Astro.props;
+const slot = SITE.adSlots[position] || SITE.adSlots.padrao;
+const isDev = import.meta.env.DEV;
+---
+
+{
+  slot ? (
+    <aside id={id} class={`ad-slot my-8 text-center ${className}`} aria-label="Publicidade">
+      <p class="mb-1 text-[0.65rem] tracking-widest text-gray-400 uppercase">Publicidade</p>
+      {/* min-height reserva o espaço e evita que o conteúdo "pule" quando o anúncio carrega (CLS) */}
+      <ins
+        class="adsbygoogle block min-h-[250px]"
+        data-ad-client={SITE.analytics.adsenseClient}
+        data-ad-slot={slot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+    </aside>
+  ) : (
+    isDev && (
+      <aside
+        id={id}
+        class={`ad-slot my-8 flex min-h-[120px] items-center justify-center rounded-xl border-2 border-dashed border-amber-300 bg-amber-50 text-sm text-amber-700 ${className}`}
+      >
+        Anúncio: <strong class="ml-1">{position}</strong>&nbsp;(sem data-ad-slot configurado)
+      </aside>
+    )
+  )
+}

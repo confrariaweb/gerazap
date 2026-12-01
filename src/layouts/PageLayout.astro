@@ -1,0 +1,36 @@
+---
+/**
+ * Layout para páginas de texto (Sobre, Contato, Privacidade, Termos).
+ * O conteúdo recebe a formatação tipográfica automaticamente.
+ */
+import BaseLayout from './BaseLayout.astro';
+import { formatDate } from '../lib/blog';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Data da última revisão do texto (exibida no topo). */
+  updated?: Date;
+}
+
+const { title, description, updated } = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Início', href: '/' },
+    { name: title, href: Astro.url.pathname },
+  ]}
+>
+  <article class="rounded-2xl border border-gray-100 bg-white p-6 shadow-xs md:p-10">
+    <div
+      class="prose prose-gray mx-auto max-w-3xl prose-headings:text-gray-800 prose-a:text-wpgreen-dark prose-a:decoration-wpgreen/40 hover:prose-a:decoration-wpgreen"
+    >
+      <h1>{title}</h1>
+      {updated && <p class="text-sm text-gray-500">Última atualização: {formatDate(updated)}</p>}
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

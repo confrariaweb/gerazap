@@ -1,0 +1,231 @@
+---
+/**
+ * Ferramenta principal: gera o link wa.me a partir do telefone e da mensagem.
+ * Tudo acontece no navegador; nenhum dado é enviado para servidor.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Nível do título da ferramenta: h1 na home, h2 quando embutida em outra página. */
+  headingLevel?: 'h1' | 'h2';
+}
+
+const { headingLevel = 'h1' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<section
+  id="gerador"
+  aria-labelledby="gerador-titulo"
+  class="relative overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-xs md:p-8"
+>
+  <div class="absolute top-0 left-0 h-1 w-full bg-wpgreen"></div>
+
+  <Heading id="gerador-titulo" class="mb-2 text-2xl font-extrabold text-gray-800 md:text-3xl">
+    Gerador de Link de WhatsApp
+  </Heading>
+  <p class="mb-6 text-sm text-gray-500 md:text-base">
+    Transforme seu número em um link direto com mensagem. Aumente suas vendas facilitando o contato
+    pelo Zap.
+  </p>
+
+  <form id="gerador-form" class="space-y-5" novalidate>
+    <div>
+      <label for="phone" class="mb-1 block text-sm font-semibold text-gray-700">
+        Seu Número de WhatsApp (com DDD) *
+      </label>
+      <div class="flex rounded-lg shadow-xs">
+        <span
+          class="inline-flex items-center rounded-l-lg border border-r-0 border-gray-300 bg-gray-50 px-4 font-bold text-gray-600"
+        >
+          🇧🇷 +55
+        </span>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          inputmode="numeric"
+          autocomplete="tel-national"
+          placeholder="(11) 99999-9999"
+          required
+          aria-describedby="phone-help"
+          class="block w-full min-w-0 flex-1 rounded-none rounded-r-lg border border-gray-300 px-4 py-3 text-lg transition-colors focus:border-wpgreen focus:ring-1 focus:ring-wpgreen focus:outline-none"
+        />
+      </div>
+      <p id="phone-help" class="mt-1 text-xs text-gray-500">
+        Pode colar o número em qualquer formato, inclusive com +55.
+      </p>
+    </div>
+
+    <div>
+      <label for="message" class="mb-1 block text-sm font-semibold text-gray-700">
+        Mensagem Personalizada (Opcional)
+      </label>
+      <textarea
+        id="message"
+        name="message"
+        rows="3"
+        placeholder="Ex: Olá, vim pelo link da Bio do Instagram e gostaria de saber os preços."
+        class="block w-full resize-none rounded-lg border border-gray-300 px-4 py-3 text-base shadow-xs transition-colors focus:border-wpgreen focus:ring-1 focus:ring-wpgreen focus:outline-none"
+      ></textarea>
+      <p class="mt-1 flex items-center text-xs text-gray-500">
+        <Icon name="circle-info" class="mr-1" /> O cliente já enviará essa mensagem pronta para você.
+      </p>
+    </div>
+
+    <button
+      type="submit"
+      class="flex w-full items-center justify-center rounded-lg bg-wpgreen px-4 py-4 text-lg font-bold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-wpgreen-dark hover:shadow-lg"
+    >
+      <Icon name="wand" class="mr-2" /> Gerar Meu Link Grátis
+    </button>
+  </form>
+
+  <div
+    id="result-area"
+    class="mt-8 hidden rounded-lg border border-green-200 bg-green-50 p-6"
+    aria-live="polite"
+  >
+    <p class="mb-2 text-sm font-bold tracking-wide text-wpgreen-dark uppercase">
+      🎉 Seu link está pronto!
+    </p>
+
+    <div class="mb-4 flex items-center overflow-hidden rounded-lg border border-gray-300 bg-white shadow-xs">
+      <label for="generated-link" class="sr-only">Link gerado</label>
+      <input
+        type="text"
+        id="generated-link"
+        readonly
+        class="w-full bg-white px-4 py-3 font-medium text-gray-700 focus:outline-none"
+        value="https://wa.me/..."
+      />
+    </div>
+
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <button
+        type="button"
+        id="copy-btn"
+        class="flex flex-1 items-center justify-center rounded-lg bg-gray-800 px-4 py-3 font-bold text-white shadow-md transition-colors hover:bg-gray-900"
+      >
+        <Icon name="copy" class="mr-2" /> Copiar Link
+      </button>
+      <a
+        id="test-link-btn"
+        href="#"
+        target="_blank"
+        rel="noopener nofollow"
+        class="flex flex-1 items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-3 font-bold text-gray-800 shadow-xs transition-colors hover:bg-gray-50"
+      >
+        <Icon name="whatsapp" class="mr-2 text-xl text-wpgreen" /> Testar Link
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Notificação (toast) -->
+<div
+  id="toast"
+  role="status"
+  class="pointer-events-none fixed right-6 bottom-6 z-50 mb-4 flex translate-y-32 items-center rounded-lg bg-gray-800 p-4 text-white opacity-0 shadow-xl transition-all duration-300"
+>
+  <div class="mr-3 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/20">
+    <Icon name="check" id="toast-icon-success" class="text-green-400" />
+    <Icon name="warning" id="toast-icon-error" class="hidden text-white" />
+  </div>
+  <div id="toast-message" class="text-sm font-medium"></div>
+</div>
+
+<script>
+  type Gtag = (...args: unknown[]) => void;
+  const track = (event: string, params: Record<string, unknown> = {}) => {
+    const gtag = (window as unknown as { gtag?: Gtag }).gtag;
+    if (typeof gtag === 'function') gtag('event', event, params);
+  };
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+  const form = $<HTMLFormElement>('gerador-form');
+  const phone = $<HTMLInputElement>('phone');
+  const message = $<HTMLTextAreaElement>('message');
+  const resultArea = $<HTMLDivElement>('result-area');
+  const generated = $<HTMLInputElement>('generated-link');
+  const testBtn = $<HTMLAnchorElement>('test-link-btn');
+  const copyBtn = $<HTMLButtonElement>('copy-btn');
+
+  /** Extrai só os dígitos do número nacional (remove +55 colado junto). */
+  function nationalDigits(value: string): string {
+    let digits = value.replace(/\D/g, '');
+    if (digits.length > 11 && digits.startsWith('55')) digits = digits.slice(2);
+    if (digits.length > 11 && digits.startsWith('0')) digits = digits.replace(/^0+/, '');
+    return digits.slice(0, 11);
+  }
+
+  /** Máscara: (11) 9999-9999 para fixo e (11) 99999-9999 para celular. */
+  function formatPhone(digits: string): string {
+    if (digits.length <= 2) return digits;
+    const ddd = digits.slice(0, 2);
+    const rest = digits.slice(2);
+    if (rest.length <= 4) return `(${ddd}) ${rest}`;
+    const split = rest.length === 9 ? 5 : 4;
+    return `(${ddd}) ${rest.slice(0, split)}-${rest.slice(split)}`;
+  }
+
+  phone.addEventListener('input', () => {
+    phone.value = formatPhone(nationalDigits(phone.value));
+  });
+
+  // Permite que os artigos linkem para "/?msg=Texto#gerador" já com a mensagem preenchida.
+  // (A página tem canonical para "/", então essas variações não viram conteúdo duplicado.)
+  const params = new URLSearchParams(location.search);
+  if (params.get('msg')) message.value = params.get('msg')!;
+
+  let toastTimeout: number | undefined;
+  function showToast(text: string, type: 'success' | 'error') {
+    const toast = $<HTMLDivElement>('toast');
+    $('toast-message').textContent = text;
+    $('toast-icon-success').classList.toggle('hidden', type !== 'success');
+    $('toast-icon-error').classList.toggle('hidden', type !== 'error');
+    toast.classList.toggle('bg-gray-800', type === 'success');
+    toast.classList.toggle('bg-red-500', type === 'error');
+    toast.classList.remove('translate-y-32', 'opacity-0');
+    window.clearTimeout(toastTimeout);
+    toastTimeout = window.setTimeout(() => {
+      toast.classList.add('translate-y-32', 'opacity-0');
+    }, 3500);
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const digits = nationalDigits(phone.value);
+
+    if (digits.length < 10) {
+      showToast('Por favor, preencha o número com DDD corretamente.', 'error');
+      phone.focus();
+      return;
+    }
+
+    const text = message.value.trim();
+    let url = `https://wa.me/55${digits}`;
+    if (text) url += `?text=${encodeURIComponent(text)}`;
+
+    generated.value = url;
+    testBtn.href = url;
+    resultArea.classList.remove('hidden');
+    showToast('Link gerado com sucesso!', 'success');
+    track('generate_link', { has_message: Boolean(text) });
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    generated.select();
+    generated.setSelectionRange(0, generated.value.length);
+    try {
+      await navigator.clipboard.writeText(generated.value);
+    } catch {
+      document.execCommand('copy');
+    }
+    showToast('Link copiado para a área de transferência!', 'success');
+    track('copy_link');
+  });
+
+  testBtn.addEventListener('click', () => track('test_link'));
+</script>

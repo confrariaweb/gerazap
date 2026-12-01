@@ -1,0 +1,15 @@
+import type { APIRoute } from 'astro';
+
+/** robots.txt gerado no build, apontando para o sitemap com a URL do `site`. */
+export const GET: APIRoute = ({ site }) => {
+  const sitemap = new URL('sitemap-index.xml', site).href;
+  const body = [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    `Sitemap: ${sitemap}`,
+    '',
+  ].join('\n');
+
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

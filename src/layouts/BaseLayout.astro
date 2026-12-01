@@ -1,0 +1,121 @@
+---
+/**
+ * Layout base de todas as páginas: <head> completo (SEO, ícones, analytics, anúncios),
+ * topo, rodapé e, opcionalmente, a trilha de navegação (breadcrumbs).
+ */
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+
+import SEO, { type Props as SEOProps } from '../components/SEO.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config/site';
+import { breadcrumbSchema, organizationSchema, websiteSchema, type Crumb } from '../lib/seo';
+
+interface Props extends SEOProps {
+  /** Dados estruturados específicos da página (somados a WebSite e Organization). */
+  schemas?: Record<string, unknown>[];
+  /** Trilha de navegação; o primeiro item deve ser a home. */
+  breadcrumbs?: Crumb[];
+  /** Carrega os scripts de analytics e anúncios (desligado na 404). */
+  tracking?: boolean;
+}
+
+const { schemas = [], breadcrumbs, tracking = true, ...seo } = Astro.props;
+const { gaId, adsenseClient, cloudflareBeaconToken } = SITE.analytics;
+
+const allSchemas = [
+  websiteSchema(),
+  organizationSchema(),
+  ...schemas,
+  ...(breadcrumbs ? [breadcrumbSchema(breadcrumbs)] : []),
+];
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <SEO {...seo} />
+
+    <!-- Ícones e PWA -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={SITE.themeColor} />
+
+    <!-- Descoberta de conteúdo -->
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} - Blog`} href="/rss.xml" />
+
+    <JsonLd schemas={allSchemas} />
+
+    {
+      tracking && (
+        <>
+          {/* Google Analytics 4 */}
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+          <script is:inline define:vars={{ gaId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', gaId);
+          </script>
+
+          {/* Google AdSense (Auto Ads: o Google escolhe onde exibir os anúncios) */}
+          <script
+            is:inline
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+            crossorigin="anonymous"
+          />
+        </>
+      )
+    }
+  </head>
+  <body class="flex min-h-screen flex-col bg-gray-50 font-sans text-gray-800 antialiased">
+    <a
+      href="#conteudo"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-wpgreen-dark"
+      >Pular para o conteúdo</a
+    >
+
+    <Header />
+
+    <main id="conteudo" class="mx-auto w-full max-w-5xl grow px-4 py-8">
+      {breadcrumbs && <Breadcrumbs crumbs={breadcrumbs} />}
+      <slot />
+    </main>
+
+    <Footer />
+
+    {/* Ativa cada bloco de anúncio manual (AdSlot) presente na página. */}
+    {
+      tracking && (
+        <script is:inline>
+          document.querySelectorAll('ins.adsbygoogle:not([data-adsbygoogle-status])').forEach(function () {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          });
+        </script>
+      )
+    }
+
+    {
+      tracking && cloudflareBeaconToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: cloudflareBeaconToken })}
+        />
+      )
+    }
+  </body>
+</html>

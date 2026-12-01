@@ -1,0 +1,65 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<PageLayout
+  title="Termos de Uso"
+  description="Termos de uso do GeraZap, o gerador gratuito de links para WhatsApp: condições de uso, responsabilidades e limitações do serviço."
+  updated={new Date('2026-12-01')}
+>
+  <p>
+    Ao usar o site <strong>{SITE.url.replace('https://', '')}</strong> ("{SITE.name}"), você concorda
+    com estes Termos de Uso. Se não concordar, não utilize o serviço.
+  </p>
+
+  <h2>1. O serviço</h2>
+  <p>
+    O {SITE.name} é uma ferramenta gratuita que monta links no formato oficial de conversa do
+    WhatsApp (<code>wa.me</code>) a partir de um número de telefone e de uma mensagem opcional. O
+    link é gerado no seu navegador e não é armazenado por nós.
+  </p>
+
+  <h2>2. Sem vínculo com o WhatsApp</h2>
+  <p>
+    O {SITE.name} é independente e não é afiliado, patrocinado ou endossado pelo WhatsApp LLC ou pela
+    Meta Platforms, Inc. "WhatsApp" é marca registrada de seus respectivos titulares e é citada
+    apenas para descrever a finalidade da ferramenta.
+  </p>
+
+  <h2>3. Uso permitido</h2>
+  <p>Você se compromete a:</p>
+  <ul>
+    <li>gerar links apenas para números que você tem autorização para divulgar;</li>
+    <li>
+      não usar os links para spam, golpes, assédio ou qualquer atividade ilegal ou que viole os
+      termos do WhatsApp;
+    </li>
+    <li>não tentar prejudicar o funcionamento do site.</li>
+  </ul>
+
+  <h2>4. Responsabilidades</h2>
+  <p>
+    Você é o único responsável pelos links que cria e pelo modo como os divulga. O funcionamento do
+    link depende do WhatsApp, que pode alterar ou interromper esse recurso a qualquer momento. O
+    serviço é oferecido "no estado em que se encontra", sem garantia de disponibilidade contínua, e o
+    {SITE.name} não se responsabiliza por perdas decorrentes do uso ou da impossibilidade de uso.
+  </p>
+
+  <h2>5. Conteúdo e anúncios</h2>
+  <p>
+    Os artigos do blog têm caráter informativo. O site exibe anúncios de terceiros (Google AdSense);
+    não nos responsabilizamos pelo conteúdo dos anúncios nem pelos sites para onde eles levam.
+  </p>
+
+  <h2>6. Privacidade</h2>
+  <p>
+    O tratamento de dados está descrito na <a href="/privacidade/">Política de Privacidade</a>.
+  </p>
+
+  <h2>7. Alterações e contato</h2>
+  <p>
+    Estes termos podem ser atualizados a qualquer momento; a data da última atualização aparece no
+    início da página. Dúvidas: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+  </p>
+</PageLayout>

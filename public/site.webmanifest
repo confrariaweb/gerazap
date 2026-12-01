@@ -1,0 +1,16 @@
+{
+  "name": "GeraZap - Gerador de Link para WhatsApp",
+  "short_name": "GeraZap",
+  "description": "Crie links diretos para o WhatsApp com mensagem personalizada. Grátis.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#128C7E",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

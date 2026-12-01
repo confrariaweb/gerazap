@@ -1,0 +1,67 @@
+---
+/**
+ * Ícone SVG inline gerado no build a partir do Font Awesome.
+ * Não carrega CSS nem fonte de ícones no navegador (melhor desempenho).
+ * Para usar um ícone novo, importe-o abaixo e adicione ao mapa ICONS.
+ */
+import { faWhatsapp, faInstagram, faFacebook } from '@fortawesome/free-brands-svg-icons';
+import {
+  faListOl,
+  faCircleInfo,
+  faWandMagicSparkles,
+  faCheck,
+  faTriangleExclamation,
+  faArrowRight,
+  faArrowLeft,
+  faClock,
+  faChevronRight,
+  faEnvelope,
+} from '@fortawesome/free-solid-svg-icons';
+import { faCopy, faCalendar } from '@fortawesome/free-regular-svg-icons';
+import type { IconDefinition } from '@fortawesome/fontawesome-common-types';
+
+const ICONS = {
+  whatsapp: faWhatsapp,
+  instagram: faInstagram,
+  facebook: faFacebook,
+  'list-ol': faListOl,
+  'circle-info': faCircleInfo,
+  wand: faWandMagicSparkles,
+  check: faCheck,
+  warning: faTriangleExclamation,
+  'arrow-right': faArrowRight,
+  'arrow-left': faArrowLeft,
+  clock: faClock,
+  'chevron-right': faChevronRight,
+  envelope: faEnvelope,
+  copy: faCopy,
+  calendar: faCalendar,
+} satisfies Record<string, IconDefinition>;
+
+export type IconName = keyof typeof ICONS;
+
+interface Props {
+  name: IconName;
+  class?: string;
+  /** Texto para leitores de tela. Sem ele, o ícone é tratado como decorativo. */
+  label?: string;
+  id?: string;
+}
+
+const { name, class: className = '', label, id } = Astro.props;
+const [width, height, , , path] = ICONS[name].icon;
+const paths = Array.isArray(path) ? path : [path];
+---
+
+<svg
+  id={id}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${width} ${height}`}
+  class={`inline-block h-[1em] w-auto shrink-0 fill-current ${className}`}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  focusable="false"
+>
+  {paths.map((d) => <path d={d} />)}
+</svg>

@@ -1,0 +1,29 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<PageLayout
+  title="Contato"
+  description="Fale com a equipe do GeraZap: dúvidas, sugestões, correções ou parcerias sobre o gerador de link para WhatsApp."
+>
+  <p>
+    Quer tirar uma dúvida, sugerir uma melhoria, avisar sobre um erro ou propor uma parceria? Envie
+    um e-mail para:
+  </p>
+  <p class="text-lg">
+    <a href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a>
+  </p>
+
+  <h2>Antes de escrever</h2>
+  <ul>
+    <li>
+      <strong>Não temos acesso às suas conversas nem ao seu WhatsApp.</strong> O GeraZap apenas monta
+      o link. Problemas com a conta do WhatsApp devem ser tratados com o suporte do próprio aplicativo.
+    </li>
+    <li>
+      O link não abre? Veja o guia
+      <a href="/blog/link-do-whatsapp-nao-funciona/">Link do WhatsApp não funciona: erros comuns e como corrigir</a>.
+    </li>
+  </ul>
+</PageLayout>

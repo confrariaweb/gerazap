@@ -1,0 +1,18 @@
+# build
+dist/
+.astro/
+
+# dependências
+node_modules/
+
+# cloudflare / wrangler
+.wrangler/
+.dev.vars*
+
+# ambiente
+.env
+.env.*
+
+# sistema
+.DS_Store
+*.log

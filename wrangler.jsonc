@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // IMPORTANTE: precisa ser exatamente o nome do Worker que já existe na Cloudflare
+  // (Workers & Pages > seu Worker). Se for diferente, o build no Workers Builds falha.
+  "name": "gerazap",
+  "compatibility_date": "2026-11-01",
+  // Site 100% estático: o Worker apenas serve os arquivos gerados pelo Astro em ./dist
+  "assets": {
+    "directory": "./dist",
+    // Rotas inexistentes respondem com dist/404.html e status 404
+    "not_found_handling": "404-page",
+    // /sobre -> /sobre/ (combina com trailingSlash: 'always' do Astro)
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

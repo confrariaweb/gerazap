@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { getPublishedPosts, postUrl } from '../../lib/blog';
+import { absoluteUrl } from '../../lib/seo';
+import { SITE } from '../../config/site';
+
+const posts = await getPublishedPosts();
+
+const title = 'Blog: dicas de WhatsApp para vender mais';
+const description =
+  'Guias práticos sobre link do WhatsApp, atendimento e vendas: como usar na bio do Instagram, rastrear a origem dos clientes e evitar erros comuns.';
+
+const collectionSchema = {
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: absoluteUrl('/blog/'),
+  inLanguage: SITE.locale,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: posts.map((post, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: absoluteUrl(postUrl(post)),
+      name: post.data.title,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  schemas={[collectionSchema]}
+  breadcrumbs={[
+    { name: 'Início', href: '/' },
+    { name: 'Blog', href: '/blog/' },
+  ]}
+>
+  <header class="mb-8 max-w-3xl">
+    <h1 class="mb-3 text-3xl font-extrabold text-gray-800 md:text-4xl">Blog do GeraZap</h1>
+    <p class="text-gray-600 md:text-lg">
+      Dicas práticas para usar o link do WhatsApp no seu negócio: onde divulgar, como medir
+      resultados e como atender melhor quem chega pelo Zap.
+    </p>
+  </header>
+
+  {
+    posts.length === 0 ? (
+      <p class="text-gray-500">Em breve, novos artigos por aqui.</p>
+    ) : (
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    )
+  }
+
+  <AdSlot position="blogLista" class="mt-12" />
+</BaseLayout>

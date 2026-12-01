@@ -1,0 +1,52 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<PageLayout
+  title="Sobre o GeraZap"
+  description="Conheça o GeraZap, a ferramenta gratuita para criar links diretos do WhatsApp com mensagem personalizada, sem cadastro e sem guardar seus dados."
+>
+  <p>
+    O <strong>{SITE.name}</strong> é uma ferramenta online e gratuita para criar links diretos para
+    o WhatsApp. Com ele, qualquer pessoa ou empresa transforma um número de telefone em um link que
+    abre a conversa na hora, com uma mensagem já escrita, sem que o cliente precise salvar o
+    contato na agenda.
+  </p>
+
+  <h2>Por que criamos o GeraZap</h2>
+  <p>
+    O WhatsApp é o principal canal de atendimento de pequenos negócios no Brasil. Mesmo assim,
+    muita gente ainda divulga só o número, o que obriga o cliente a copiar, salvar o contato e só
+    depois mandar mensagem. Cada passo a mais é uma chance de o cliente desistir. O link direto
+    elimina esses passos, e o GeraZap existe para que montar esse link seja simples e rápido.
+  </p>
+
+  <h2>Como funciona</h2>
+  <p>
+    O GeraZap monta o link no formato oficial de conversa do WhatsApp (<code>wa.me</code>). Todo o
+    processo acontece no seu próprio navegador: o número e a mensagem que você digita
+    <strong>não são enviados nem armazenados</strong> por nós. Mais detalhes na nossa
+    <a href="/privacidade/">Política de Privacidade</a>.
+  </p>
+
+  <h2>O que você encontra aqui</h2>
+  <ul>
+    <li><a href="/">Gerador de link para WhatsApp</a>, gratuito e sem cadastro.</li>
+    <li>
+      <a href="/blog/">Blog</a> com guias práticos sobre como divulgar o seu link, medir resultados e
+      atender melhor pelo WhatsApp.
+    </li>
+  </ul>
+
+  <h2>Fale com a gente</h2>
+  <p>
+    Encontrou um erro, tem uma sugestão ou quer propor um conteúdo? Acesse a página de
+    <a href="/contato/">contato</a>.
+  </p>
+
+  <p class="text-sm">
+    O {SITE.name} é um projeto independente e não tem vínculo com o WhatsApp ou com a Meta
+    Platforms, Inc.
+  </p>
+</PageLayout>

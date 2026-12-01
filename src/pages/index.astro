@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gerador from '../components/Gerador.astro';
+import Icon from '../components/Icon.astro';
+import PostCard from '../components/PostCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { faqSchema, webApplicationSchema, type FaqItem } from '../lib/seo';
+import { getPublishedPosts } from '../lib/blog';
+
+/** As mesmas perguntas alimentam o FAQ visível e o JSON-LD (o Google exige que batam). */
+const faq: FaqItem[] = [
+  {
+    question: 'Como criar um link para o WhatsApp?',
+    answer:
+      "Digite seu número com DDD no gerador, escreva uma mensagem padrão (opcional) e clique em 'Gerar Meu Link Grátis'. O link fica pronto para copiar e usar onde quiser.",
+  },
+  {
+    question: 'O gerador de link é gratuito?',
+    answer:
+      'Sim. A ferramenta é totalmente gratuita, não exige cadastro e você pode gerar quantos links quiser, para sua empresa ou uso pessoal.',
+  },
+  {
+    question: 'É seguro? Vocês salvam meu número?',
+    answer:
+      'É seguro. Apenas montamos a URL oficial de conversa (wa.me) oferecida pelo próprio WhatsApp. O número e a mensagem são processados no seu navegador: não são enviados para nós nem guardados em banco de dados.',
+  },
+  {
+    question: 'A mensagem personalizada é obrigatória?',
+    answer:
+      'Não. Você pode gerar um link só com o número. Mas recomendamos incluir um texto para quebrar o gelo e para saber de onde o cliente veio.',
+  },
+  {
+    question: 'Onde posso colocar o link gerado?',
+    answer:
+      'Na bio do Instagram, no seu site, em botões de páginas de vendas, em anúncios do Facebook Ads e Google Ads, em QR Codes ou enviando diretamente para seus clientes.',
+  },
+  {
+    question: 'O link funciona no computador?',
+    answer:
+      'Sim. No celular, o link abre o aplicativo do WhatsApp. No computador, abre o WhatsApp Web ou o aplicativo para desktop, se estiver instalado.',
+  },
+  {
+    question: 'O link do WhatsApp expira?',
+    answer:
+      'Não. O link wa.me não tem prazo de validade: funciona enquanto o número estiver ativo no WhatsApp.',
+  },
+];
+
+const latestPosts = (await getPublishedPosts()).slice(0, 3);
+---
+
+<BaseLayout schemas={[webApplicationSchema(), faqSchema(faq)]}>
+  <div class="mb-12 grid grid-cols-1 gap-8 md:grid-cols-5">
+    <div class="md:col-span-3">
+      <Gerador headingLevel="h1" />
+    </div>
+
+    <aside class="space-y-6 md:col-span-2">
+      <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-xs">
+        <h2 class="mb-3 flex items-center text-lg font-bold text-gray-800">
+          <Icon name="list-ol" class="mr-2 text-wpgreen" />Como criar o link do Zap?
+        </h2>
+        <ol class="space-y-3 text-sm text-gray-600">
+          {
+            [
+              'Digite seu número de celular com o DDD correto.',
+              'Escreva um texto padrão (ex: "Quero fazer um orçamento").',
+              'Clique no botão verde para gerar o link.',
+              'Copie e cole na sua Bio do Instagram, site ou anúncios!',
+            ].map((step, i) => (
+              <li class="flex items-start">
+                <span class="mt-0.5 mr-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100 text-xs font-bold text-wpgreen">
+                  {i + 1}
+                </span>
+                {step}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-xs">
+        <h2 class="mb-2 text-lg font-bold text-gray-800">Por que usar um link direto?</h2>
+        <p class="text-sm leading-relaxed text-gray-600">
+          O recurso oficial de conversa por link do WhatsApp permite iniciar uma conversa sem
+          precisar salvar o contato na agenda. O nosso <strong>criador de link</strong> usa o formato
+          <em>wa.me</em> para encurtar o caminho entre o seu negócio e o cliente, aumentando suas
+          conversões e vendas online.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <AdSlot position="homeMeio" class="mb-12" />
+
+  <article class="mb-12 rounded-2xl border border-gray-100 bg-white p-6 shadow-xs md:p-8">
+    <div class="mx-auto max-w-3xl">
+      <h2 class="mb-4 text-2xl font-bold text-gray-800">
+        Onde compartilhar seu Link Personalizado do WhatsApp?
+      </h2>
+      <p class="mb-6 leading-relaxed text-gray-600">
+        Ter um link de WhatsApp gerado estrategicamente é o primeiro passo para profissionalizar seu
+        atendimento. Veja onde você pode aplicar o seu link para maximizar resultados:
+      </p>
+
+      <div class="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="rounded-xl border border-gray-100 bg-gray-50 p-4">
+          <h3 class="mb-2 flex items-center font-bold text-gray-800">
+            <Icon name="instagram" class="mr-2 text-pink-600" />Link na Bio do Instagram
+          </h3>
+          <p class="text-sm text-gray-600">
+            A bio é o primeiro lugar onde seus seguidores procuram um contato. Colocar ali o link
+            direto para o WhatsApp é uma das formas mais rápidas de transformar seguidores em
+            clientes. <a href="/blog/como-colocar-link-do-whatsapp-na-bio-do-instagram/" class="font-semibold text-wpgreen-dark hover:underline">Veja o passo a passo</a>.
+          </p>
+        </div>
+        <div class="rounded-xl border border-gray-100 bg-gray-50 p-4">
+          <h3 class="mb-2 flex items-center font-bold text-gray-800">
+            <Icon name="facebook" class="mr-2 text-blue-600" />Anúncios e Campanhas
+          </h3>
+          <p class="text-sm text-gray-600">
+            Vai rodar tráfego pago no Facebook Ads ou Google Ads? Direcione o público para uma
+            mensagem pré-definida e saiba exatamente de qual campanha o cliente veio. <a href="/blog/como-saber-de-onde-vem-clientes-do-whatsapp/" class="font-semibold text-wpgreen-dark hover:underline">Entenda como rastrear</a>.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="mt-10 mb-6 border-t border-gray-200 pt-8 text-2xl font-bold text-gray-800">
+        Perguntas Frequentes (FAQ)
+      </h2>
+
+      <div class="space-y-4">
+        {
+          faq.map((item) => (
+            <div class="rounded-lg border border-gray-200 p-4 transition-colors hover:border-wpgreen">
+              <h3 class="font-bold text-gray-800">{item.question}</h3>
+              <p class="mt-2 text-sm text-gray-600">{item.answer}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </article>
+
+  <AdSlot position="homeFim" class="mb-12" />
+
+  {
+    latestPosts.length > 0 && (
+      <section aria-labelledby="blog-titulo" class="mb-4">
+        <div class="mb-6 flex items-end justify-between gap-4">
+          <h2 id="blog-titulo" class="text-2xl font-bold text-gray-800">
+            Dicas para vender mais pelo WhatsApp
+          </h2>
+          <a
+            href="/blog/"
+            class="flex shrink-0 items-center gap-1 text-sm font-semibold text-wpgreen-dark hover:underline"
+          >
+            Ver todos <Icon name="arrow-right" />
+          </a>
+        </div>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {latestPosts.map((post) => (
+            <PostCard post={post} headingLevel="h3" />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

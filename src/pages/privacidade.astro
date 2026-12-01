@@ -1,0 +1,102 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<PageLayout
+  title="Política de Privacidade"
+  description="Saiba como o GeraZap trata seus dados: o número e a mensagem não são armazenados, e veja como usamos cookies, Google Analytics e Google AdSense."
+  updated={new Date('2026-12-01')}
+>
+  <p>
+    Esta Política de Privacidade explica quais dados são tratados quando você usa o site
+    <strong>{SITE.url.replace('https://', '')}</strong> ("{SITE.name}"), com que finalidade e quais
+    são os seus direitos, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 – LGPD).
+  </p>
+
+  <h2>1. Número de telefone e mensagem</h2>
+  <p>
+    O número de WhatsApp e a mensagem que você digita no gerador são processados
+    <strong>somente no seu navegador</strong> para montar o link. Esses dados
+    <strong>não são enviados aos nossos servidores e não são armazenados</strong> por nós. Ao abrir o
+    link gerado, você passa a usar o WhatsApp, que tem sua própria política de privacidade.
+  </p>
+
+  <h2>2. Dados coletados automaticamente</h2>
+  <p>Para manter o site funcionando, medir audiência e exibir anúncios, utilizamos:</p>
+  <ul>
+    <li>
+      <strong>Cloudflare</strong> (hospedagem e segurança): registra dados técnicos de acesso, como
+      endereço IP, navegador e páginas visitadas, para entregar o site e protegê-lo contra ataques.
+      O Cloudflare Web Analytics mede visitas sem usar cookies.
+    </li>
+    <li>
+      <strong>Google Analytics 4</strong>: coleta, por meio de cookies, informações como páginas
+      acessadas, tempo de visita, tipo de dispositivo, região aproximada e interações (por exemplo,
+      clicar em "Gerar link" ou "Copiar link"). O conteúdo do número e da mensagem
+      <strong>não</strong> é enviado.
+    </li>
+    <li>
+      <strong>Google AdSense</strong>: exibe anúncios e pode usar cookies e identificadores para
+      mostrar anúncios personalizados com base nas suas visitas a este e a outros sites.
+    </li>
+  </ul>
+
+  <h2>3. Cookies e anúncios do Google</h2>
+  <p>
+    Fornecedores terceiros, incluindo o Google, usam cookies para veicular anúncios com base em
+    visitas anteriores do usuário a este ou a outros sites. O uso de cookies de publicidade permite
+    que o Google e seus parceiros exibam anúncios com base nessas visitas.
+  </p>
+  <ul>
+    <li>
+      Você pode desativar a publicidade personalizada nas
+      <a href="https://adssettings.google.com/" rel="noopener" target="_blank">Configurações de anúncios do Google</a>.
+    </li>
+    <li>
+      Saiba mais em
+      <a href="https://policies.google.com/technologies/ads?hl=pt-BR" rel="noopener" target="_blank">Como o Google usa cookies em publicidade</a>
+      e em
+      <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" rel="noopener" target="_blank">Como o Google usa informações de sites que usam seus serviços</a>.
+    </li>
+    <li>
+      Você também pode bloquear ou apagar cookies nas configurações do seu navegador. Algumas
+      funções de medição podem deixar de funcionar.
+    </li>
+  </ul>
+
+  <h2>4. Finalidades e bases legais</h2>
+  <ul>
+    <li>Entregar e proteger o site: legítimo interesse (art. 7º, IX, da LGPD).</li>
+    <li>Medir audiência para melhorar o conteúdo: legítimo interesse.</li>
+    <li>
+      Exibir anúncios que mantêm o serviço gratuito: legítimo interesse e, quando aplicável,
+      consentimento.
+    </li>
+  </ul>
+
+  <h2>5. Compartilhamento</h2>
+  <p>
+    Não vendemos dados pessoais. Os dados técnicos são tratados pelos fornecedores citados acima
+    (Cloudflare e Google), que podem armazená-los em servidores fora do Brasil, conforme as
+    garantias previstas na LGPD.
+  </p>
+
+  <h2>6. Seus direitos</h2>
+  <p>
+    Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, eliminação,
+    informações sobre compartilhamento e revogação de consentimento (art. 18 da LGPD). Como não
+    armazenamos números nem mensagens, a maior parte dos dados fica com os fornecedores citados,
+    que oferecem ferramentas próprias para exercer esses direitos.
+  </p>
+
+  <h2>7. Contato</h2>
+  <p>
+    Dúvidas sobre esta política ou sobre seus dados: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+  </p>
+
+  <h2>8. Alterações</h2>
+  <p>
+    Esta política pode ser atualizada. A data da última atualização aparece no início da página.
+  </p>
+</PageLayout>

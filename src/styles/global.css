@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Paleta verde inspirada no WhatsApp */
+  --color-wpgreen-light: #25d366;
+  --color-wpgreen: #128c7e;
+  --color-wpgreen-dark: #075e54;
+}
+
+@layer base {
+  /* O Tailwind 4 removeu o cursor pointer padrão dos botões */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Rolagem suave até as âncoras (sumário dos posts) sem esconder o título */
+  html {
+    scroll-behavior: smooth;
+  }
+  :target {
+    scroll-margin-top: 1.5rem;
+  }
+}

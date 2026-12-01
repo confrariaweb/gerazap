@@ -1,0 +1,32 @@
+---
+/** Trilha de navegação visível. O JSON-LD correspondente é gerado pelo layout. */
+import type { Crumb } from '../lib/seo';
+import Icon from './Icon.astro';
+
+interface Props {
+  crumbs: readonly Crumb[];
+}
+
+const { crumbs } = Astro.props;
+---
+
+<nav aria-label="Você está em" class="mb-6 text-sm text-gray-500">
+  <ol class="flex flex-wrap items-center gap-1">
+    {
+      crumbs.map((c, i) => (
+        <li class="flex items-center gap-1">
+          {i > 0 && <Icon name="chevron-right" class="text-[0.65rem] text-gray-400" />}
+          {i < crumbs.length - 1 ? (
+            <a href={c.href} class="hover:text-wpgreen hover:underline">
+              {c.name}
+            </a>
+          ) : (
+            <span aria-current="page" class="line-clamp-1 text-gray-700">
+              {c.name}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

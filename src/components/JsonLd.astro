@@ -1,0 +1,16 @@
+---
+/**
+ * Renderiza dados estruturados (schema.org) em um único bloco @graph.
+ * Recebe objetos já montados pelas funções de src/lib/seo.ts.
+ */
+interface Props {
+  schemas: readonly Record<string, unknown>[];
+}
+
+const { schemas } = Astro.props;
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': schemas })
+  // Evita que um "</script>" dentro do conteúdo feche a tag antes da hora.
+  .replace(/</g, '\\u003c');
+---
+
+{schemas.length > 0 && <script type="application/ld+json" set:html={json} />}
