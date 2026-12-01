@@ -33,6 +33,7 @@ export function organizationSchema() {
       height: 512,
     },
     email: SITE.email,
+    ...(SITE.social.length ? { sameAs: SITE.social } : {}),
   };
 }
 
@@ -47,18 +48,27 @@ export function websiteSchema() {
   };
 }
 
-export function webApplicationSchema() {
+export function webApplicationSchema(screenshot?: string) {
   return {
     '@type': 'WebApplication',
     name: 'Gerador de Link para WhatsApp',
     url: `${SITE.url}/`,
     description:
-      'Ferramenta online e gratuita para criar links diretos para o WhatsApp com mensagens personalizadas.',
+      'Ferramenta online e gratuita para criar links diretos para o WhatsApp com mensagem pronta e QR Code.',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'All',
     browserRequirements: 'Requer JavaScript',
     inLanguage: SITE.locale,
     isAccessibleForFree: true,
+    featureList: [
+      'Gera link direto para o WhatsApp no formato wa.me',
+      'Mensagem pronta personalizada no link',
+      'Gera e baixa o QR Code do link',
+      'Funciona com WhatsApp e WhatsApp Business',
+      'Grátis e sem cadastro',
+      'Número e mensagem processados só no navegador',
+    ],
+    ...(screenshot ? { screenshot: absoluteUrl(screenshot), image: absoluteUrl(screenshot) } : {}),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
     publisher: { '@id': ORG_ID },
   };

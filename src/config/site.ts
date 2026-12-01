@@ -11,17 +11,24 @@ export const SITE = {
   ogLocale: 'pt_BR',
 
   /** Título usado na home e como fallback. */
-  defaultTitle: 'Gerador de Link para WhatsApp - Crie seu Link Direto Grátis',
+  defaultTitle: 'Gerador de Link para WhatsApp com Mensagem Grátis | GeraZap',
   /** Sufixo aplicado aos títulos das demais páginas: "Título | GeraZap". */
   titleSuffix: ' | GeraZap',
   defaultDescription:
-    'Use nosso Gerador de Link de WhatsApp para criar links diretos com mensagem personalizada. Ideal para a Bio do Instagram, Facebook e Vendas. 100% Grátis!',
+    'Crie seu link do WhatsApp com mensagem pronta e QR Code em segundos. Grátis e sem cadastro: ideal para bio do Instagram, site, anúncios e vendas.',
 
   /** Imagem padrão de compartilhamento (1200x630), dentro de /public. */
   defaultOgImage: '/og-default.png',
   defaultOgImageAlt: 'GeraZap - Gerador de link para WhatsApp grátis',
 
   themeColor: '#128C7E',
+
+  /**
+   * Perfis oficiais da marca em redes sociais (URLs completas).
+   * Entram no JSON-LD Organization como `sameAs`, o que ajuda o Google a reconhecer a marca.
+   * Vazio = o campo não é publicado.
+   */
+  social: [] as string[],
 
   /** Autor padrão dos artigos do blog. */
   defaultAuthor: 'Equipe GeraZap',
@@ -75,6 +82,28 @@ export const NAV_LINKS = [
   { href: '/', label: 'Gerador' },
   { href: '/blog/', label: 'Blog' },
   { href: '/sobre/', label: 'Sobre' },
+] as const;
+
+/**
+ * Guias em destaque (ids = nomes dos arquivos em src/content/blog/).
+ * Aparecem na seção "Guias essenciais" da home, na ordem desta lista.
+ */
+export const FEATURED_POSTS = [
+  'como-criar-link-do-whatsapp',
+  'qr-code-do-whatsapp',
+  'mensagens-prontas-para-whatsapp',
+  'como-colocar-link-do-whatsapp-na-bio-do-instagram',
+  'whatsapp-business-ou-whatsapp-comum',
+  'como-vender-pelo-whatsapp',
+] as const;
+
+/** Guias principais linkados no rodapé de todas as páginas. */
+export const FOOTER_GUIDES = [
+  { href: '/blog/como-criar-link-do-whatsapp/', label: 'Como criar link do WhatsApp' },
+  { href: '/blog/qr-code-do-whatsapp/', label: 'QR Code do WhatsApp' },
+  { href: '/blog/mensagens-prontas-para-whatsapp/', label: 'Mensagens prontas' },
+  { href: '/blog/botao-do-whatsapp-no-site/', label: 'Botão do WhatsApp no site' },
+  { href: '/blog/link-do-whatsapp-nao-funciona/', label: 'Link do WhatsApp não funciona' },
 ] as const;
 
 /** Links do rodapé. */

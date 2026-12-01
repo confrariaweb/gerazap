@@ -66,6 +66,18 @@ Sitemap, RSS, `llms.txt`, dados estruturados, posts relacionados e a paginação
 (12 posts por página, `POSTS_PER_PAGE` em `src/lib/blog.ts`) são atualizados automaticamente.
 Todo post termina com a chamada para ação que leva ao gerador.
 
+## Home: guias em destaque, rodapé e redes sociais
+
+Em `src/config/site.ts`:
+
+- `FEATURED_POSTS`: ids dos posts exibidos em "Guias essenciais" na home (na ordem da lista).
+- `FOOTER_GUIDES`: guias linkados no rodapé de todas as páginas.
+- `SITE.social`: URLs dos perfis oficiais da marca. Quando preenchido, entra no JSON-LD
+  `Organization` como `sameAs`.
+
+O gerador (`src/components/Gerador.astro`) também cria o QR Code do link no navegador. A biblioteca
+`qrcode-generator` só é baixada quando a pessoa clica em "Gerar QR Code".
+
 ## Anúncios (AdSense)
 
 - O script do AdSense é carregado em todas as páginas (exceto a 404) pelo `BaseLayout`. Com os

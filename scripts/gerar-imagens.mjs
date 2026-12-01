@@ -7,7 +7,10 @@
  */
 import sharp from 'sharp';
 import { writeFile } from 'node:fs/promises';
-import { faComment, faLink } from '@fortawesome/free-solid-svg-icons';
+import { faComment, faLink, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
+import qrcode from 'qrcode-generator';
+import { mkdir } from 'node:fs/promises';
 
 const OUT = new URL('../public/', import.meta.url);
 const GREEN = '#128C7E';
@@ -95,6 +98,88 @@ await writeFile(new URL('icon-512-maskable.png', OUT), await png(maskable, 512))
 await writeFile(
   new URL('og-default.png', OUT),
   await sharp(Buffer.from(ogSvg())).png({ compressionLevel: 9 }).toBuffer(),
+);
+
+/**
+ * Ilustração da home: link wa.me -> QR Code -> conversa no WhatsApp com a mensagem pronta.
+ * Também é usada como `screenshot` do WebApplication no JSON-LD.
+ */
+function heroSvg() {
+  const font = `font-family="Inter, 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif"`;
+  const link = 'https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento';
+
+  // QR Code real do link de exemplo
+  const qr = qrcode(0, 'M');
+  qr.addData(link);
+  qr.make();
+  const n = qr.getModuleCount();
+  const qrSize = 230;
+  const cell = qrSize / n;
+  let qrRects = '';
+  for (let r = 0; r < n; r++)
+    for (let c = 0; c < n; c++)
+      if (qr.isDark(r, c))
+        qrRects += `<rect x="${(c * cell).toFixed(2)}" y="${(r * cell).toFixed(2)}" width="${(cell + 0.3).toFixed(2)}" height="${(cell + 0.3).toFixed(2)}"/>`;
+
+  const icon = (def, x, y, size, fill) => {
+    const [w, h, , , d] = def.icon;
+    const k = size / Math.max(w, h);
+    return `<path transform="translate(${x} ${y}) scale(${k})" d="${d}" fill="${fill}"/>`;
+  };
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f0faf7"/>
+  <circle cx="1120" cy="70" r="180" fill="${GREEN_LIGHT}" opacity="0.10"/>
+  <circle cx="60" cy="640" r="150" fill="${GREEN}" opacity="0.08"/>
+
+  <!-- 1. Link -->
+  <g transform="translate(50 200)">
+    <text x="0" y="0" ${font} font-size="22" font-weight="700" fill="${GREEN_DARK}">1. Seu link</text>
+    <rect x="0" y="24" width="330" height="190" rx="22" fill="#fff" stroke="#d7ebe5" stroke-width="2"/>
+    ${icon(faLink, 24, 48, 34, GREEN)}
+    <text x="24" y="122" ${font} font-size="19" font-weight="700" fill="#1f2937">wa.me/5511999999999</text>
+    <text x="24" y="152" ${font} font-size="16" fill="#6b7280">?text=Olá! Quero um</text>
+    <text x="24" y="176" ${font} font-size="16" fill="#6b7280">orçamento</text>
+  </g>
+
+  ${icon(faArrowRight, 400, 290, 40, '#9ca3af')}
+
+  <!-- 2. QR Code -->
+  <g transform="translate(465 200)">
+    <text x="0" y="0" ${font} font-size="22" font-weight="700" fill="${GREEN_DARK}">2. QR Code</text>
+    <rect x="0" y="24" width="270" height="270" rx="22" fill="#fff" stroke="#d7ebe5" stroke-width="2"/>
+    <g transform="translate(20 44)" fill="#111827">${qrRects}</g>
+  </g>
+
+  ${icon(faArrowRight, 755, 290, 40, '#9ca3af')}
+
+  <!-- 3. Conversa -->
+  <g transform="translate(820 70)">
+    <text x="0" y="0" ${font} font-size="22" font-weight="700" fill="${GREEN_DARK}">3. Conversa aberta</text>
+    <rect x="0" y="24" width="330" height="560" rx="40" fill="#111827"/>
+    <rect x="12" y="36" width="306" height="536" rx="30" fill="#efeae2"/>
+    <path d="M12 66 a30 30 0 0 1 30 -30 h246 a30 30 0 0 1 30 30 v52 h-306 z" fill="${GREEN_DARK}"/>
+    <circle cx="52" cy="92" r="18" fill="#fff" opacity="0.9"/>
+    ${icon(faWhatsapp, 41, 81, 22, GREEN_DARK)}
+    <text x="82" y="88" ${font} font-size="17" font-weight="700" fill="#fff">Sua Loja</text>
+    <text x="82" y="108" ${font} font-size="13" fill="#d1fae5">online</text>
+    <rect x="64" y="440" width="202" height="40" rx="12" fill="#fff" opacity="0.85"/>
+    <text x="165" y="466" ${font} font-size="14" fill="#4b5563" text-anchor="middle">Mensagem já escrita ↓</text>
+    <rect x="24" y="512" width="236" height="44" rx="22" fill="#fff" stroke="${GREEN}" stroke-width="2"/>
+    <text x="40" y="540" ${font} font-size="15" fill="#111827">Olá! Quero um orçamento.</text>
+    <circle cx="284" cy="534" r="22" fill="${GREEN}"/>
+    ${icon(faArrowRight, 273, 523, 22, '#fff')}
+  </g>
+
+  <text x="50" y="560" ${font} font-size="30" font-weight="800" fill="#1f2937">Link do WhatsApp com mensagem pronta</text>
+  <text x="50" y="600" ${font} font-size="22" fill="#4b5563">Gere o link e o QR Code grátis em geralinkzap.com.br</text>
+</svg>`;
+}
+
+await mkdir(new URL('img/', OUT), { recursive: true });
+await writeFile(
+  new URL('img/gerador-link-whatsapp.webp', OUT),
+  await sharp(Buffer.from(heroSvg())).webp({ quality: 86 }).toBuffer(),
 );
 
 console.log('Imagens geradas em public/');

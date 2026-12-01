@@ -4,7 +4,7 @@
  * Não carrega CSS nem fonte de ícones no navegador (melhor desempenho).
  * Para usar um ícone novo, importe-o abaixo e adicione ao mapa ICONS.
  */
-import { faWhatsapp, faInstagram, faFacebook } from '@fortawesome/free-brands-svg-icons';
+import { faWhatsapp, faInstagram, faFacebook, faTiktok, faGoogle } from '@fortawesome/free-brands-svg-icons';
 import {
   faListOl,
   faCircleInfo,
@@ -16,6 +16,9 @@ import {
   faClock,
   faChevronRight,
   faEnvelope,
+  faQrcode,
+  faDownload,
+  faGlobe,
 } from '@fortawesome/free-solid-svg-icons';
 import { faCopy, faCalendar } from '@fortawesome/free-regular-svg-icons';
 import type { IconDefinition } from '@fortawesome/fontawesome-common-types';
@@ -24,6 +27,9 @@ const ICONS = {
   whatsapp: faWhatsapp,
   instagram: faInstagram,
   facebook: faFacebook,
+  tiktok: faTiktok,
+  google: faGoogle,
+  globe: faGlobe,
   'list-ol': faListOl,
   'circle-info': faCircleInfo,
   wand: faWandMagicSparkles,
@@ -34,6 +40,8 @@ const ICONS = {
   clock: faClock,
   'chevron-right': faChevronRight,
   envelope: faEnvelope,
+  qrcode: faQrcode,
+  download: faDownload,
   copy: faCopy,
   calendar: faCalendar,
 } satisfies Record<string, IconDefinition>;

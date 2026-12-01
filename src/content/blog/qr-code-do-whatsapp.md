@@ -6,7 +6,7 @@ pubDate: 2026-12-01
 tags: [qr code, link do whatsapp, material impresso]
 faq:
   - question: Como fazer um QR Code que abre o WhatsApp?
-    answer: Crie primeiro o link do WhatsApp no gerador do GeraZap, com seu número e uma mensagem opcional. Depois cole esse link em um gerador de QR Code e baixe a imagem. Ao escanear, a pessoa cai direto na conversa com você.
+    answer: No gerador do GeraZap, digite seu número e uma mensagem opcional, clique em Gerar Meu Link Grátis e depois em Gerar QR Code deste link. Baixe o PNG em alta resolução. Ao escanear, a pessoa cai direto na conversa com você.
   - question: O QR Code do WhatsApp expira?
     answer: Um QR Code estático, que guarda o próprio link wa.me, não expira. Já QR Codes dinâmicos de serviços pagos podem parar de funcionar se a assinatura for cancelada. Para material impresso, prefira o estático.
   - question: Qual o tamanho mínimo para imprimir o QR Code?
@@ -14,8 +14,8 @@ faq:
   - question: Dá para colocar mensagem pronta no QR Code do WhatsApp?
     answer: Sim. Se o QR Code for criado a partir de um link wa.me com o parâmetro text, a mensagem aparece pronta quando a pessoa escaneia. Use isso para identificar de onde veio o contato.
 cta:
-  title: Primeiro passo do seu QR Code
-  text: Gere o link do WhatsApp com mensagem pronta e transforme em QR Code.
+  title: Gere seu QR Code do WhatsApp grátis
+  text: Crie o link com mensagem pronta e baixe o QR Code em alta resolução.
   message: Olá! Escaneei o QR Code e quero mais informações.
 ---
 
@@ -46,11 +46,13 @@ Abra o [gerador do GeraZap](/#gerador), digite seu número com DDD e escreva uma
 - cardápio: _"Olá! Quero fazer um pedido pelo cardápio."_
 - vitrine: _"Olá! Vi a vitrine da loja e quero mais informações."_
 
-Clique em **Gerar Meu Link Grátis**, depois em **Testar Link**, e copie o resultado.
+Clique em **Gerar Meu Link Grátis** e depois em **Testar Link** para conferir se a conversa abre certinho.
 
 ### Passo 2: transforme o link em QR Code
 
-Cole o link em um **gerador de QR Code** de sua confiança e baixe a imagem. Dê preferência a:
+No próprio [gerador do GeraZap](/#gerador), depois de gerar o link, clique em **Gerar QR Code deste link** e em **Baixar QR Code (PNG)**. A imagem sai em alta resolução (cerca de 1.000 pixels), pronta para impressão, e o QR Code é **estático**: guarda o link dentro do próprio código e nunca expira.
+
+Se preferir usar outra ferramenta, cole o link em um gerador de QR Code de sua confiança e dê preferência a:
 
 - **QR Code estático**, que guarda o link dentro do próprio código e nunca expira;
 - download em **PNG de alta resolução** ou **SVG** (vetor), que não perde qualidade ao ampliar.

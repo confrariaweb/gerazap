@@ -1,23 +1,48 @@
 ---
-import { FOOTER_LINKS, SITE } from '../config/site';
+import { FOOTER_GUIDES, FOOTER_LINKS, SITE } from '../config/site';
 import Icon from './Icon.astro';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="mt-auto border-t border-gray-200 bg-white">
-  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 py-6 md:flex-row">
-    <div class="text-center md:text-left">
-      <p class="mb-1 flex items-center justify-center text-lg font-bold text-gray-800 md:justify-start">
+  <div class="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-4 py-8 text-center sm:grid-cols-3 sm:text-left">
+    <div>
+      <p class="mb-2 flex items-center justify-center text-lg font-bold text-gray-800 sm:justify-start">
         <Icon name="whatsapp" class="mr-1.5 text-wpgreen" />
         {SITE.name}
       </p>
       <p class="text-sm text-gray-500">
-        &copy; {year} - A ferramenta gratuita para criar links de contato no WhatsApp.
+        Gerador gratuito de link para WhatsApp com mensagem pronta e QR Code.
       </p>
+      <a
+        href="/#gerador"
+        class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-wpgreen-dark hover:underline"
+      >
+        Criar meu link agora <Icon name="arrow-right" />
+      </a>
     </div>
-    <nav aria-label="Links institucionais">
-      <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium text-gray-500">
+
+    <nav aria-labelledby="rodape-guias">
+      <p id="rodape-guias" class="mb-3 text-sm font-bold tracking-wide text-gray-800 uppercase">Guias</p>
+      <ul class="space-y-2 text-sm text-gray-500">
+        {
+          FOOTER_GUIDES.map((link) => (
+            <li>
+              <a href={link.href} class="transition-colors hover:text-wpgreen">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="rodape-institucional">
+      <p id="rodape-institucional" class="mb-3 text-sm font-bold tracking-wide text-gray-800 uppercase">
+        GeraZap
+      </p>
+      <ul class="space-y-2 text-sm text-gray-500">
         {
           FOOTER_LINKS.map((link) => (
             <li>
@@ -30,8 +55,10 @@ const year = new Date().getFullYear();
       </ul>
     </nav>
   </div>
-  <p class="mx-auto max-w-5xl px-4 pb-6 text-center text-xs text-gray-400 md:text-left">
-    O {SITE.name} não tem vínculo com o WhatsApp ou com a Meta Platforms, Inc. WhatsApp é uma marca
-    registrada da WhatsApp LLC.
-  </p>
+  <div class="border-t border-gray-100">
+    <p class="mx-auto max-w-5xl px-4 py-5 text-center text-xs text-gray-400 sm:text-left">
+      &copy; {year} {SITE.name}. O {SITE.name} não tem vínculo com o WhatsApp ou com a Meta
+      Platforms, Inc. WhatsApp é uma marca registrada da WhatsApp LLC.
+    </p>
+  </div>
 </footer>
