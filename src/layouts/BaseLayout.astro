@@ -54,6 +54,9 @@ const allSchemas = [
 
     <JsonLd schemas={allSchemas} />
 
+    <!-- Tags extras específicas da página (ex.: rel prev/next da paginação) -->
+    <slot name="head" />
+
     {
       tracking && (
         <>

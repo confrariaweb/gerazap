@@ -1,0 +1,96 @@
+---
+/**
+ * Listagem do blog com paginação: /blog/ (página 1), /blog/2/, /blog/3/...
+ * A quantidade por página fica em POSTS_PER_PAGE (src/lib/blog.ts).
+ */
+import type { GetStaticPaths, Page } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import Pagination from '../../components/Pagination.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import {
+  POSTS_PER_PAGE,
+  blogPageUrl,
+  getPublishedPosts,
+  postUrl,
+  type Post,
+} from '../../lib/blog';
+import { absoluteUrl } from '../../lib/seo';
+import { SITE } from '../../config/site';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getPublishedPosts();
+  return paginate(posts, { pageSize: POSTS_PER_PAGE });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<Post>;
+}
+
+const { page } = Astro.props;
+const current = page.currentPage;
+const last = page.lastPage;
+const isFirst = current === 1;
+
+const baseTitle = 'Blog: dicas de WhatsApp para vender mais';
+const title = isFirst ? baseTitle : `${baseTitle} - Página ${current}`;
+const description = isFirst
+  ? 'Guias práticos sobre link do WhatsApp, WhatsApp Business, atendimento e vendas: bio do Instagram, QR Code, anúncios, catálogo e muito mais.'
+  : `Página ${current} de ${last} do blog do GeraZap: guias práticos sobre link do WhatsApp, WhatsApp Business, atendimento e vendas pelo Zap.`;
+
+const collectionSchema = {
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: absoluteUrl(blogPageUrl(current)),
+  inLanguage: SITE.locale,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: page.data.map((post, i) => ({
+      '@type': 'ListItem',
+      position: page.start + i + 1,
+      url: absoluteUrl(postUrl(post)),
+      name: post.data.title,
+    })),
+  },
+};
+
+const breadcrumbs = [
+  { name: 'Início', href: '/' },
+  { name: 'Blog', href: '/blog/' },
+  ...(isFirst ? [] : [{ name: `Página ${current}`, href: blogPageUrl(current) }]),
+];
+---
+
+<BaseLayout title={title} description={description} schemas={[collectionSchema]} breadcrumbs={breadcrumbs}>
+  <Fragment slot="head">
+    {current > 1 && <link rel="prev" href={absoluteUrl(blogPageUrl(current - 1))} />}
+    {current < last && <link rel="next" href={absoluteUrl(blogPageUrl(current + 1))} />}
+  </Fragment>
+
+  <header class="mb-8 max-w-3xl">
+    <h1 class="mb-3 text-3xl font-extrabold text-gray-800 md:text-4xl">
+      Blog do GeraZap{!isFirst && <span class="text-gray-400"> · Página {current}</span>}
+    </h1>
+    <p class="text-gray-600 md:text-lg">
+      Dicas práticas para usar o link do WhatsApp no seu negócio: onde divulgar, como configurar o
+      WhatsApp Business, como medir resultados e como atender e vender melhor pelo Zap.
+    </p>
+  </header>
+
+  {
+    page.data.length === 0 ? (
+      <p class="text-gray-500">Em breve, novos artigos por aqui.</p>
+    ) : (
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {page.data.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+    )
+  }
+
+  <Pagination current={current} last={last} />
+
+  <AdSlot position="blogLista" class="mt-12" />
+</BaseLayout>

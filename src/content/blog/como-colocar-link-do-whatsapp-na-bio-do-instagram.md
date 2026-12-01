@@ -4,6 +4,17 @@ seoTitle: Como colocar link do WhatsApp na bio do Instagram
 description: Aprenda a criar o link do WhatsApp com mensagem pronta e colocá-lo na bio do Instagram em poucos minutos, com dicas para receber mais contatos.
 pubDate: 2026-12-01
 tags: [instagram, link do whatsapp, vendas]
+faq:
+  - question: Como colocar o link do WhatsApp na bio do Instagram?
+    answer: Gere o link no GeraZap, abra o Instagram, toque em Editar perfil, depois em Links e em Adicionar link externo. Cole o link no campo URL, dê um título como Fale no WhatsApp e salve.
+  - question: Quantos links posso colocar na bio do Instagram?
+    answer: O Instagram permite até 5 links no perfil. O primeiro aparece em destaque, então deixe o link do WhatsApp em primeiro lugar se ele for seu principal canal de vendas.
+  - question: Posso colocar o link do WhatsApp nos Stories?
+    answer: Sim. Use a figurinha de link ao criar o Story e cole o link do WhatsApp. Funciona para todas as contas e é ótimo para divulgar promoções.
+cta:
+  title: Gere o link para a sua bio
+  text: Crie um link com mensagem que mostra quem veio do Instagram.
+  message: Olá! Vim pelo Instagram e quero saber mais sobre os produtos.
 ---
 
 Quem chega ao seu perfil do Instagram e se interessa pelo que você vende quer uma coisa: falar com você **agora**. Se o único caminho for copiar um número, salvar na agenda e só depois abrir o WhatsApp, boa parte dessas pessoas desiste no meio.
@@ -11,6 +22,8 @@ Quem chega ao seu perfil do Instagram e se interessa pelo que você vende quer u
 A solução é simples: colocar na bio um **link direto do WhatsApp**, que abre a conversa com um toque e, se você quiser, com uma mensagem já escrita. Neste guia você vê como criar esse link e onde colá-lo.
 
 ## Passo 1: gere o seu link do WhatsApp
+
+Se nunca criou um, o guia [como criar link do WhatsApp](/blog/como-criar-link-do-whatsapp/) explica o formato em detalhes. O jeito mais rápido é este:
 
 1. Abra o [gerador de link do GeraZap](/#gerador).
 2. Digite seu número de WhatsApp **com DDD** (ex.: 11 99999-9999). O código do Brasil (+55) já é incluído automaticamente.
@@ -51,6 +64,8 @@ Um link sozinho chama pouca atenção. Use a última linha da bio para convidar 
 ## Bônus: use o mesmo link nos Stories
 
 Além da bio, você pode colocar o link nos Stories usando a **figurinha de link**: crie o Story, toque no ícone de figurinhas, escolha **Link** e cole o endereço gerado. É uma ótima forma de divulgar promoções com chamada direta para o WhatsApp.
+
+Quer divulgar também em vídeos curtos? Veja [como colocar o link do WhatsApp no TikTok](/blog/link-do-whatsapp-no-tiktok/).
 
 Se você tem conta profissional (comercial ou de criador), vale também conferir nas configurações do perfil a opção de **conectar o WhatsApp** ao perfil, que exibe um botão de contato. Ela complementa o link na bio, mas não permite definir uma mensagem pronta.
 

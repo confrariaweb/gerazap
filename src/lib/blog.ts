@@ -2,14 +2,35 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
 
+/** Quantidade de posts por página na listagem do blog. */
+export const POSTS_PER_PAGE = 12;
+
 /** Posts publicados (sem rascunhos), do mais recente para o mais antigo. */
 export async function getPublishedPosts(): Promise<Post[]> {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return posts.sort(
+    (a, b) =>
+      b.data.pubDate.valueOf() - a.data.pubDate.valueOf() ||
+      a.data.title.localeCompare(b.data.title, 'pt-BR'),
+  );
 }
 
 export function postUrl(post: Post): string {
   return `/blog/${post.id}/`;
+}
+
+/** URL de uma página da listagem: a 1ª é /blog/, as demais /blog/2/, /blog/3/... */
+export function blogPageUrl(page: number): string {
+  return page <= 1 ? '/blog/' : `/blog/${page}/`;
+}
+
+export function totalBlogPages(totalPosts: number): number {
+  return Math.max(1, Math.ceil(totalPosts / POSTS_PER_PAGE));
+}
+
+/** Monta a URL do gerador com a mensagem já preenchida (ex.: /?msg=Olá#gerador). */
+export function geradorUrl(message?: string): string {
+  return message ? `/?msg=${encodeURIComponent(message)}#gerador` : '/#gerador';
 }
 
 export function countWords(text = ''): number {

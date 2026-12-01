@@ -4,6 +4,16 @@ seoTitle: Link do WhatsApp não funciona? Veja como corrigir
 description: O seu link do WhatsApp (wa.me) não abre a conversa ou dá número inválido? Veja os erros mais comuns, como identificar cada um e como corrigir.
 pubDate: 2026-12-01
 tags: [link do whatsapp, problemas, wa.me]
+faq:
+  - question: Por que o link do WhatsApp diz que o número é inválido?
+    answer: Geralmente porque falta o código do país 55, há um zero antes do DDD, o número tem formatação como espaços e traços ou o número não tem uma conta ativa no WhatsApp.
+  - question: Por que a mensagem pronta aparece cortada?
+    answer: Porque algum caractere especial, como & ou #, não foi codificado no link. Gere o link em uma ferramenta que faça a codificação automaticamente, como o GeraZap.
+  - question: O link do WhatsApp não abre no computador. O que fazer?
+    answer: No computador, o link abre o WhatsApp Web ou o aplicativo para desktop. Se você não estiver conectado, aparece o QR Code para entrar. Conecte o WhatsApp ou abra o link pelo celular.
+cta:
+  title: Gere um link sem erros
+  text: O gerador formata o número e codifica a mensagem automaticamente.
 ---
 
 Você criou o link do WhatsApp, divulgou, e alguém avisa que "não abre" ou que aparece **"número inválido"**. Quase sempre o problema está em um detalhe do número ou do formato do link. Veja abaixo os erros mais comuns e como corrigir cada um.
@@ -79,4 +89,4 @@ Quando o link é aberto dentro do Instagram ou do Facebook, o navegador interno 
 - [ ] O número tem WhatsApp ativo?
 - [ ] Você testou o link exatamente onde ele foi publicado?
 
-O jeito mais fácil de evitar todos esses erros é gerar o link automaticamente no [GeraZap](/#gerador) e clicar em **Testar Link** antes de divulgar.
+Para entender o formato desde o início, veja o guia [como criar link do WhatsApp](/blog/como-criar-link-do-whatsapp/). O jeito mais fácil de evitar todos esses erros é gerar o link automaticamente no [GeraZap](/#gerador) e clicar em **Testar Link** antes de divulgar.

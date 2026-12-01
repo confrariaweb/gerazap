@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getPublishedPosts, postUrl } from '../lib/blog';
+import { blogPageUrl, getPublishedPosts, postUrl, totalBlogPages } from '../lib/blog';
 
 /**
  * Sitemap em /sitemap.xml, gerado no build.
@@ -30,13 +30,14 @@ export const GET: APIRoute = async ({ site }) => {
   const entries: { path: string; lastmod?: Date }[] = [
     ...pageFiles
       .filter((f) => !f.includes('[') && !/\/404\.astro$/.test(f))
-      .map((f) => {
-        const path = fileToPath(f);
-        // A listagem do blog muda sempre que um post é publicado ou atualizado.
-        return { path, lastmod: path === '/blog/' ? newestPost : undefined };
-      }),
+      .map((f) => ({ path: fileToPath(f) })),
+    // Listagem paginada do blog (/blog/, /blog/2/...): muda quando um post é publicado.
+    ...Array.from({ length: totalBlogPages(posts.length) }, (_, i) => ({
+      path: blogPageUrl(i + 1),
+      lastmod: newestPost,
+    })),
     ...posts.map((p) => ({ path: postUrl(p), lastmod: postDate(p) })),
-  ].sort((a, b) => a.path.localeCompare(b.path));
+  ].sort((a, b) => a.path.localeCompare(b.path, 'en', { numeric: true }));
 
   const urls = entries
     .map(({ path, lastmod }) => {

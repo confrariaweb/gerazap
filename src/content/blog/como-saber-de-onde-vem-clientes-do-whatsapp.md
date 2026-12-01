@@ -4,6 +4,17 @@ seoTitle: Como saber de onde vêm os clientes do WhatsApp
 description: Descubra se seus clientes chegam pelo Instagram, Google ou anúncios usando links do WhatsApp com mensagens diferentes para cada canal. Método simples e grátis.
 pubDate: 2026-12-01
 tags: [rastreamento, anúncios, link do whatsapp, vendas]
+faq:
+  - question: Dá para usar UTM no link do WhatsApp?
+    answer: Não de forma útil. O link wa.me abre o aplicativo direto e nenhuma informação de origem chega até você. Por isso, o método mais simples é usar uma mensagem pronta diferente para cada canal.
+  - question: Como identificar de qual anúncio veio o cliente no WhatsApp?
+    answer: Crie um link com uma mensagem exclusiva para cada anúncio, como Vi o anúncio do kit de verão. Quando a conversa chegar, a primeira mensagem mostra a origem. Marque a conversa com uma etiqueta da campanha.
+  - question: E se o cliente apagar a mensagem pronta?
+    answer: Acontece, mas é minoria. Para essas conversas, pergunte como a pessoa conheceu o seu negócio e registre a resposta na etiqueta ou na planilha.
+cta:
+  title: Crie um link para cada canal
+  text: Mensagens diferentes por canal mostram de onde vêm suas vendas.
+  message: Olá! Vim pelo Instagram e quero mais informações.
 ---
 
 Você divulga seu WhatsApp no Instagram, no Google, em anúncios e no cartão de visitas. As mensagens chegam, mas fica a dúvida: **qual desses canais está trazendo clientes de verdade?** Sem essa resposta, é impossível saber onde vale a pena investir tempo e dinheiro.

@@ -23,6 +23,24 @@ const blog = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    /**
+     * Perguntas frequentes do post: aparecem no fim do artigo e geram o JSON-LD FAQPage.
+     * Use perguntas que as pessoas realmente buscam no Google.
+     */
+    faq: z
+      .array(z.object({ question: z.string().min(10), answer: z.string().min(20) }))
+      .default([]),
+    /**
+     * Chamada para ação do fim do post (opcional; há um texto padrão).
+     * `message` já preenche a mensagem no gerador quando a pessoa clica.
+     */
+    cta: z
+      .object({
+        title: z.string().max(80).optional(),
+        text: z.string().max(160).optional(),
+        message: z.string().max(200).optional(),
+      })
+      .optional(),
     /** Rascunhos não são publicados, nem entram no sitemap/RSS. */
     draft: z.boolean().default(false),
   }),

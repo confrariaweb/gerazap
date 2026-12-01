@@ -44,15 +44,27 @@ igual ao nome do Worker na Cloudflare.
    updatedDate: 2026-12-15 # opcional; atualiza o lastmod do sitemap
    tags: [instagram, vendas]
    image: /blog/minha-imagem.png # opcional, 1200x630 em public/
+   faq: # opcional; vira a seção "Perguntas frequentes" + JSON-LD FAQPage
+     - question: Pergunta que as pessoas buscam no Google?
+       answer: Resposta direta, em uma a três frases.
+   cta: # opcional; personaliza a chamada para ação do fim do post
+     title: Crie seu link do WhatsApp agora
+     text: Grátis, sem cadastro e pronto em segundos.
+     message: Olá! Vim pelo blog. # já preenche a mensagem no gerador
    draft: false # true = não publica
    ---
    ```
 
-3. Escreva em Markdown usando `##` para as seções (o sumário é gerado a partir delas).
-4. Faça links para o gerador (`/#gerador`) e para outros posts (`/blog/outro-post/`).
+   Textos com `:` seguido de espaço precisam ficar entre aspas simples (`'Título: subtítulo'`).
 
-O build falha se faltar algum campo obrigatório. Sitemap, RSS, `llms.txt`, dados estruturados e
-posts relacionados são atualizados automaticamente.
+3. Escreva em Markdown usando `##` para as seções (o sumário é gerado a partir delas).
+4. Faça links para o gerador (`/#gerador`) e para 2 a 4 outros posts (`/blog/outro-post/`).
+   Todo post deve receber link de pelo menos dois outros posts, para não ficar órfão.
+
+O build falha se faltar algum campo obrigatório ou se a descrição passar de 170 caracteres.
+Sitemap, RSS, `llms.txt`, dados estruturados, posts relacionados e a paginação do blog
+(12 posts por página, `POSTS_PER_PAGE` em `src/lib/blog.ts`) são atualizados automaticamente.
+Todo post termina com a chamada para ação que leva ao gerador.
 
 ## Anúncios (AdSense)
 
