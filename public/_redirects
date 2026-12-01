@@ -1,0 +1,6 @@
+# Redirecionamentos aplicados pela Cloudflare (Workers Static Assets).
+# Este arquivo não é publicado como página.
+
+# Sitemap antigo (gerado pelo @astrojs/sitemap) -> sitemap único atual
+/sitemap-index.xml /sitemap.xml 301
+/sitemap-0.xml /sitemap.xml 301

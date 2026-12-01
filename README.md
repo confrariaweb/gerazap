@@ -84,9 +84,10 @@ scripts/                Geração de imagens
 - `<title>`, description, canonical, Open Graph e Twitter Card em todas as páginas
 - Dados estruturados: WebSite, Organization, WebApplication, FAQPage, BlogPosting,
   BreadcrumbList e CollectionPage
-- `sitemap-index.xml` (com `lastmod` dos posts), `robots.txt`, `rss.xml` e `llms.txt`
+- `sitemap.xml` (com `lastmod` dos posts), `robots.txt`, `rss.xml` e `llms.txt`
 - `ads.txt` do AdSense
 - Página 404 com `noindex` e status HTTP 404
+- `_redirects`: endereços antigos do sitemap redirecionam para `/sitemap.xml`
 - `_headers`: cache longo para os arquivos com hash e cabeçalhos de segurança
 - Ícones SVG inline (sem Font Awesome no navegador), fonte Inter hospedada no próprio site e
   CSS gerado no build (sem Tailwind via CDN)
