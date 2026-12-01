@@ -5,8 +5,9 @@
  */
 import '@fontsource-variable/inter';
 import '../styles/global.css';
-// URL com hash da fonte Inter (subconjunto latin), a mesma usada pelo CSS: pré-carregada no <head>.
-import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+// Obs.: NÃO pré-carregar a fonte (rel=preload). Testado em 01/12/2026: em rede móvel lenta, o
+// preload faz a fonte disputar banda com o CSS e piora o LCP em ~0,5 s. Com font-display: swap
+// o texto aparece na hora com a fonte do sistema.
 
 import SEO, { type Props as SEOProps } from '../components/SEO.astro';
 import JsonLd from '../components/JsonLd.astro';
@@ -41,7 +42,6 @@ const allSchemas = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preload" href={interLatinWoff2} as="font" type="font/woff2" crossorigin />
     <SEO {...seo} />
 
     <!-- Ícones e PWA -->
