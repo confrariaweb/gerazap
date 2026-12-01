@@ -4,6 +4,14 @@
   // (Workers & Pages > seu Worker). Se for diferente, o build no Workers Builds falha.
   "name": "gerazap",
   "compatibility_date": "2026-11-01",
+  // Domínio de produção (Custom Domain): o deploy associa o domínio a este Worker
+  // e a Cloudflare cria o registro DNS e o certificado automaticamente.
+  "routes": [{ "pattern": "geralinkzap.com.br", "custom_domain": true }],
+  // Com "routes" definido, o Wrangler desligaria o *.workers.dev e as URLs de prévia por padrão.
+  // Mantemos ligados para testar branches antes de ir para a main. O canonical de todas as
+  // páginas aponta para geralinkzap.com.br, então não há conteúdo duplicado no Google.
+  "workers_dev": true,
+  "preview_urls": true,
   // Site 100% estático: o Worker apenas serve os arquivos gerados pelo Astro em ./dist
   "assets": {
     "directory": "./dist",
